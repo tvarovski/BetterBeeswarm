@@ -7,6 +7,17 @@
 
 A drop-in enhancement for Seaborn's `Beeswarm` (`swarmplot` and `catplot(..., kind="swarm")`) that replaces overflowing gutter piles with configurable overflow strategies and a much faster layout engine.
 
+## Why BetterBeeswarm?
+
+If you have used Seaborn's `swarmplot` on dense datasets, you have likely run into:
+
+> `UserWarning: X.X% of the points cannot be placed; you may want to decrease the size of the markers or use stripplot.`
+
+BetterBeeswarm is a one-line drop-in fix for three common `sns.swarmplot` and `sns.catplot(kind="swarm")` issues:
+- **No more gutter walls or overflow warnings:** Instead of piling overflowing points onto vertical border lines ("gutters"), choose `overflow="shrink"`, `"compress"`, `"quasirandom"`, or `"random"`.
+- **Quasirandom beeswarms in Seaborn (like R's `ggbeeswarm` / `vipor`):** `overflow="quasirandom"` distributes dense categories along a smooth KDE envelope using a deterministic Van der Corput sequence (`bw_adjust` supported), while leaving sparse categories as exact beeswarms.
+- **Faster on large datasets:** Replaces Seaborn's quadratic beeswarm loop with a 1D forbidden-interval engine—running **~7×–32× faster** on dense datasets (even when keeping the default `overflow="gutters"` mode).
+
 ## Installation
 
 ```bash
