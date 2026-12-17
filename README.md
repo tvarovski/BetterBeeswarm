@@ -7,6 +7,23 @@
 
 A drop-in enhancement for Seaborn's `Beeswarm` (`swarmplot` and `catplot(..., kind="swarm")`) that replaces overflowing gutter piles with configurable overflow strategies and a much faster layout engine.
 
+<p align="center">
+    <img src="https://raw.githubusercontent.com/tvarovski/BetterBeeswarm/main/examples/hero_before_after.png" width="100%" alt="Before and after comparison of Seaborn default swarmplot gutters versus BetterBeeswarm shrink and quasirandom modes on the diamonds dataset">
+</p>
+
+## Quickstart
+
+```bash
+pip install --upgrade betterbeeswarm
+```
+
+```python
+import seaborn as sns
+import betterbeeswarm
+
+sns.swarmplot(data=df, x="group", y="value", overflow="quasirandom")  # or "shrink", "compress", "random"
+```
+
 ## Why BetterBeeswarm?
 
 If you have used Seaborn's `swarmplot` on dense datasets, you have likely run into:
@@ -18,22 +35,9 @@ BetterBeeswarm is a one-line drop-in fix for three common `sns.swarmplot` and `s
 - **Quasirandom beeswarms in Seaborn (like R's `ggbeeswarm` / `vipor`):** `overflow="quasirandom"` distributes dense categories along a smooth KDE envelope using a deterministic Van der Corput sequence (`bw_adjust` supported), while leaving sparse categories as exact beeswarms.
 - **Faster on large datasets:** Replaces Seaborn's quadratic beeswarm loop with a 1D forbidden-interval engine—running **~7×–32× faster** on dense datasets (even when keeping the default `overflow="gutters"` mode).
 
-## Installation
+## Overflow Modes
 
-```bash
-pip install --upgrade betterbeeswarm
-```
-
-## Usage
-
-Import `betterbeeswarm` right after `seaborn`:
-
-```python
-import seaborn as sns
-import betterbeeswarm
-```
-
-When calling `sns.swarmplot(...)` or `sns.catplot(..., kind="swarm")`, you can pass `overflow` set to `'gutters'` (default), `'shrink'`, `'compress'`, `'quasirandom'`, or `'random'`.
+When calling `sns.swarmplot(...)` or `sns.catplot(..., kind="swarm")`, pass `overflow` set to `'gutters'` (default), `'shrink'`, `'compress'`, `'quasirandom'`, or `'random'`.
 
 Overflow handling is applied **per category** and only triggers when a category exceeds its allotted width—sparse categories that fit naturally remain untouched as exact beeswarms across all modes.
 

@@ -80,3 +80,24 @@ for collection in plt.gca().collections:
 plt.tight_layout()
 plt.savefig("examples/betterbeeswarm_shrink_wireframe.png", dpi=200)
 plt.close()
+
+# --- Hero before/after banner (300 DPI) ---
+fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.0), sharey=True)
+hero_specs = [
+    ("gutters", "Before: Seaborn default (gutters)"),
+    ("shrink", 'After: overflow="shrink"'),
+    ("quasirandom", 'After: overflow="quasirandom"'),
+]
+for ax, (mode, title) in zip(axes, hero_specs):
+    sns.swarmplot(
+        data=diamonds, x="cut", y="price", hue="cut",
+        size=1.8, alpha=0.6, legend=False, overflow=mode, ax=ax,
+    )
+    ax.set_title(title, fontsize=10.5, fontweight="bold", pad=6)
+    ax.set_xlabel("")
+    ax.tick_params(axis="both", labelsize=8.5)
+    sns.despine(ax=ax)
+axes[0].set_ylabel("price", fontsize=9.5)
+plt.tight_layout(w_pad=1.2)
+fig.savefig("examples/hero_before_after.png", dpi=300, bbox_inches="tight")
+plt.close(fig)
