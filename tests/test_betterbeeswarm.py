@@ -104,6 +104,7 @@ class BetterBeeswarmTests(unittest.TestCase):
         self.assertEqual(len(user_warnings), 0)
 
         dense_offsets = ax.collections[0].get_offsets()
+        self.assertEqual(dense_offsets.shape[0], 250)
         self.assertTrue(np.all(dense_offsets[:, 0] >= -0.4 - 1e-6))
         self.assertTrue(np.all(dense_offsets[:, 0] <= 0.4 + 1e-6))
 

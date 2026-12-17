@@ -14,18 +14,28 @@ jobs:
           - python-version: "3.10"
             seaborn-spec: ""
             matplotlib-spec: ""
+            pandas-spec: ""
+            numpy-spec: ""
           - python-version: "3.11"
             seaborn-spec: "seaborn==0.13.0"
             matplotlib-spec: "matplotlib>=3.8,<3.9"
+            pandas-spec: "pandas<2.2"
+            numpy-spec: "numpy<2"
           - python-version: "3.11"
             seaborn-spec: ""
             matplotlib-spec: ""
+            pandas-spec: ""
+            numpy-spec: ""
           - python-version: "3.12"
             seaborn-spec: ""
             matplotlib-spec: ""
+            pandas-spec: ""
+            numpy-spec: ""
           - python-version: "3.13"
             seaborn-spec: ""
             matplotlib-spec: ""
+            pandas-spec: ""
+            numpy-spec: ""
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,12 +44,14 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e .
           if [ -n "${{ matrix.seaborn-spec }}" ]; then
-            pip install "${{ matrix.seaborn-spec }}" "${{ matrix.matplotlib-spec }}"
+            pip install "${{ matrix.seaborn-spec }}" "${{ matrix.matplotlib-spec }}" "${{ matrix.pandas-spec }}" "${{ matrix.numpy-spec }}"
+            pip install --no-deps -e .
+          else
+            pip install -e .
           fi
       - name: Print versions
         run: |
-          python -c "import numpy, matplotlib, seaborn, betterbeeswarm; print('numpy:', numpy.__version__, 'matplotlib:', matplotlib.__version__, 'seaborn:', seaborn.__version__, 'betterbeeswarm:', betterbeeswarm.__version__)"
+          python -c "import numpy, pandas, matplotlib, seaborn, betterbeeswarm; print('numpy:', numpy.__version__, 'pandas:', pandas.__version__, 'matplotlib:', matplotlib.__version__, 'seaborn:', seaborn.__version__, 'betterbeeswarm:', betterbeeswarm.__version__)"
       - name: Run tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
