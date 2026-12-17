@@ -8,8 +8,24 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        include:
+          - python-version: "3.10"
+            seaborn-spec: ""
+            matplotlib-spec: ""
+          - python-version: "3.11"
+            seaborn-spec: "seaborn==0.13.0"
+            matplotlib-spec: "matplotlib>=3.8,<3.9"
+          - python-version: "3.11"
+            seaborn-spec: ""
+            matplotlib-spec: ""
+          - python-version: "3.12"
+            seaborn-spec: ""
+            matplotlib-spec: ""
+          - python-version: "3.13"
+            seaborn-spec: ""
+            matplotlib-spec: ""
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,5 +35,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e .
+          if [ -n "${{ matrix.seaborn-spec }}" ]; then
+            pip install "${{ matrix.seaborn-spec }}" "${{ matrix.matplotlib-spec }}"
+          fi
+      - name: Print versions
+        run: |
+          python -c "import numpy, matplotlib, seaborn, betterbeeswarm; print('numpy:', numpy.__version__, 'matplotlib:', matplotlib.__version__, 'seaborn:', seaborn.__version__, 'betterbeeswarm:', betterbeeswarm.__version__)"
       - name: Run tests
-        run: python -m unittest discover -s tests -p 'test_*.py'
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
