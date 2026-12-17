@@ -49,7 +49,7 @@ Overflow handling is applied **per category** and only triggers when a category 
 | `quasirandom` | Best for large/dense datasets (`N > 1,000`): switches overflowing categories to a fast `O(N)` KDE + Van der Corput violin-like layout (supports `bw_adjust`, default `1.0`). |
 | `random` | Randomly re-place overflowing points inside bounds (supports `random_state=<int>` for reproducibility). |
 
-You can also toggle Seaborn patching explicitly with `betterbeeswarm.install()` and `betterbeeswarm.uninstall()`.
+Patching happens strictly in memory for the current Python session (no files in your Seaborn installation are modified) and can be toggled anytime with `betterbeeswarm.install()` and `betterbeeswarm.uninstall()`.
 
 ## Performance Summary
 
