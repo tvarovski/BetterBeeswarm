@@ -1,5 +1,10 @@
 # BetterBeeswarm
 
+[![Tests](https://github.com/tvarovski/BetterBeeswarm/actions/workflows/tests.yml/badge.svg)](https://github.com/tvarovski/BetterBeeswarm/actions/workflows/tests.yml)
+[![PyPI version](https://img.shields.io/pypi/v/betterbeeswarm.svg)](https://pypi.org/project/betterbeeswarm/)
+[![Python versions](https://img.shields.io/pypi/pyversions/betterbeeswarm.svg)](https://pypi.org/project/betterbeeswarm/)
+[![License: MIT](https://img.shields.io/github/license/tvarovski/BetterBeeswarm.svg)](https://github.com/tvarovski/BetterBeeswarm/blob/main/LICENSE)
+
 A drop-in enhancement for Seaborn's `Beeswarm` (`swarmplot` and `catplot(..., kind="swarm")`) that replaces overflowing gutter piles with configurable overflow strategies and a much faster layout engine.
 
 ## Installation
